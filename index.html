@@ -9,21 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-/* ============ DESIGN TOKENS (Lesson 1: one primary in 10 shades + one neutral scale) ============ */
+/* ============ DESIGN TOKENS (v1 identity kept: gold #D4AF37 + zinc, fixed DARK) ============ */
 :root{
-  /* Primary — warm gold (brand accent), 50–900, 500 = base */
   --primary-50:#FDF9E7; --primary-100:#FAF3C8; --primary-200:#F5E79A; --primary-300:#EED963;
   --primary-400:#E5C93A; --primary-500:#D4AF37; --primary-600:#B8932A; --primary-700:#96751F;
   --primary-800:#75591A; --primary-900:#574215;
-  /* Neutral — warm zinc greys, 50–900 */
   --neutral-50:#FAFAF9; --neutral-100:#F4F4F5; --neutral-200:#E4E4E7; --neutral-300:#D4D4D8;
   --neutral-400:#A1A1AA; --neutral-500:#71717A; --neutral-600:#52525B; --neutral-700:#3F3F46;
   --neutral-800:#27272A; --neutral-900:#18181B; --neutral-950:#0C0C0C;
-  /* Semantic */
   --success-100:#DCFCE7; --success-500:#16A34A; --success-700:#15803D;
   --warning-100:#FEF3C7; --warning-500:#D97706; --warning-700:#B45309;
   --error-100:#FEE2E2; --error-500:#DC2626; --error-700:#B91C1C;
-  /* Theme (single fixed dark theme) */
   --bg:var(--neutral-950); --surface:var(--neutral-900); --surface-2:var(--neutral-800);
   --text:var(--neutral-50); --text-muted:var(--neutral-300); --text-faint:var(--neutral-400);
   --border:var(--neutral-700); --accent:var(--primary-500); --accent-text:var(--primary-300);
@@ -37,8 +33,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block}
+img{height:auto;max-width:100%}
 a{color:var(--accent-text)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--primary-300);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.12}
@@ -59,83 +56,121 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .nav-links{display:flex;gap:4px;list-style:none}
 .nav-links a{display:block;padding:10px 12px;color:var(--text-muted);text-decoration:none;font-size:.95rem;border-radius:var(--radius-sm);transition:color .2s}
 .nav-links a:hover{color:var(--text)}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:.95rem;transition:background .2s,transform .2s}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:.95rem;transition:background .2s,transform .2s;white-space:nowrap}
 .nav-cta:hover{background:var(--primary-400)}
 .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 10px;cursor:pointer;font-size:1rem}
-/* ============ HERO (Lesson 6: one focal point, headline = the real offer) ============ */
-.hero{padding:64px 0 80px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.5rem,8vw,4.2rem);margin:.4rem 0 1rem}
-.hero h1 em{font-family:var(--font-script);font-style:normal;font-weight:400;color:var(--accent-text);font-size:1.12em}
-.hero p.lede{color:var(--text-muted);font-size:1.12rem;max-width:520px;margin-bottom:28px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s,transform .2s,border-color .2s}
+/* ============ BUTTONS (shimmer CTA — Magic UI shimmer-button, vanilla) ============ */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap}
 .btn svg{width:18px;height:18px}
-.btn-gold{background:var(--accent);color:var(--accent-ink)}
+.btn-gold{background:var(--accent);color:var(--accent-ink);position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite;pointer-events:none}
 .btn-gold:hover{background:var(--primary-400)}
 .btn-ghost{border-color:var(--border);color:var(--text);background:transparent}
 .btn-ghost:hover{border-color:var(--accent)}
-.hero-note{margin-top:16px;font-size:.88rem;color:var(--text-faint)}
-/* Hero visual: one big framed "photograph" built from CSS + SVG */
-.hero-visual{position:relative}
-.frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);aspect-ratio:4/3.4;
-  background:linear-gradient(160deg,#3d2f16 0%,#574215 28%,#96751F 55%,#18181B 100%)}
-.frame svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.frame .caption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-family:var(--font-display);font-size:1.25rem}
-.frame .caption span{display:block;font-family:var(--font-body);font-size:.8rem;color:var(--primary-200);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
-.tape{position:absolute;top:14px;left:-38px;transform:rotate(-6deg);background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:6px 44px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.badge-float{position:absolute;right:-8px;bottom:26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);text-align:center}
-.badge-float strong{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent-text);line-height:1}
-.badge-float span{font-size:.78rem;color:var(--text-muted)}
-.scroll-cue{display:flex;justify-content:center;margin-top:44px}
-.scroll-cue a{color:var(--text-faint);text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+@keyframes shimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+/* ============ SCROLL HERO (YRT style: one real photo, sticky, transforms on scroll) ============ */
+.hero-scroll{height:230vh;padding:0;position:relative}
+.hero-sticky{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-photo{position:absolute;inset:0;will-change:transform}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,.28) 0%,rgba(12,12,12,.05) 40%,rgba(12,12,12,.72) 78%,rgba(12,12,12,.94) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:0 20px 96px;max-width:var(--max);margin:0 auto;will-change:transform,opacity}
+.hero-content .eyebrow{color:var(--primary-200)}
+.hero-content h1{font-size:clamp(2.6rem,8.5vw,4.6rem);margin:.5rem 0 1rem;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero-content h1 em{font-family:var(--font-script);font-style:normal;font-weight:400;color:var(--accent-text);font-size:1.12em}
+.hero-content p.lede{color:#EDEDEA;font-size:1.12rem;max-width:520px;margin-bottom:28px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{margin-top:16px;font-size:.88rem;color:var(--neutral-200);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero-caption{position:absolute;z-index:2;right:20px;bottom:22px;font-family:var(--font-display);font-size:1.05rem;color:var(--primary-100);opacity:0;transition:opacity .4s;text-shadow:0 1px 10px rgba(0,0,0,.7);text-align:right}
+.hero-caption span{display:block;font-family:var(--font-body);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-200);margin-top:2px}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:var(--neutral-200);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
 .scroll-cue svg{width:20px;height:20px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-/* ============ PROOF STRIP ============ */
-.proof{padding:0 0 72px}
-.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.proof-cell{background:var(--surface);padding:24px 20px;text-align:center}
-.proof-cell strong{display:block;font-family:var(--font-display);font-size:2rem;color:var(--accent-text);line-height:1.1}
-.proof-cell span{font-size:.88rem;color:var(--text-muted)}
-/* ============ PACKAGES ============ */
-.packages{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.pkg-grid{display:grid;grid-template-columns:1fr;gap:20px}
-.pkg{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;position:relative}
-.pkg.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
-.pkg .tag{position:absolute;top:-13px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.pkg-icon{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.pkg-icon svg{width:26px;height:26px;stroke:var(--accent-text)}
-.pkg h3{font-size:1.55rem;margin-bottom:4px}
-.pkg .from{color:var(--text-faint);font-size:.88rem}
-.pkg .price{font-family:var(--font-display);font-size:2.1rem;font-weight:700;color:var(--accent-text);margin:8px 0 4px}
-.pkg .price small{font-family:var(--font-body);font-size:.85rem;color:var(--text-muted);font-weight:400}
-.pkg ul{list-style:none;margin:18px 0 24px;flex:1}
-.pkg li{display:flex;gap:10px;padding:7px 0;color:var(--text-muted);font-size:.96rem}
-.pkg li svg{width:18px;height:18px;flex:0 0 18px;stroke:var(--success-500);margin-top:3px}
-.pkg .btn{justify-content:center}
-.sample-note{margin-top:20px;font-size:.85rem;color:var(--text-faint)}
-/* ============ GALLERY ============ */
-.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);aspect-ratio:1/1.15;cursor:pointer}
-.shot svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .4s ease}
-.shot:hover svg,.shot:focus-visible svg{transform:scale(1.05)}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:var(--font-display);font-size:1.15rem}
-.shot figcaption span{display:block;font-family:var(--font-body);font-size:.78rem;color:var(--primary-200);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+/* ============ MARQUEE ============ */
+.marquee-strip{padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);overflow:hidden}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform}
+.marquee-track span{display:inline-flex;align-items:center;gap:14px;padding:14px 0;font-family:var(--font-display);font-size:1.15rem;letter-spacing:.06em;color:var(--accent-text)}
+.marquee-track span::after{content:"\2726";color:var(--primary-600);font-size:.8rem;margin:0 14px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+/* ============ STATS (number ticker) ============ */
+.stats{padding:64px 0 8px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.stat-cell{background:var(--surface);padding:26px 20px;text-align:center}
+.stat-cell strong{display:block;font-family:var(--font-display);font-size:2.2rem;color:var(--accent-text);line-height:1.1}
+.stat-cell span{font-size:.88rem;color:var(--text-muted)}
+/* ============ ARC GALLERY (21st.dev id 5509, vanilla) ============ */
+.arc-wrap{position:relative;overflow:hidden;padding:8px 0 4px}
+.arc-stage{position:relative;height:480px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.arc-stage.dragging{cursor:grabbing}
+.arc-card{position:absolute;left:50%;top:26px;width:min(420px,78vw);aspect-ratio:4/3.1;margin-left:calc(min(420px,78vw)/-2);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .55s cubic-bezier(.22,.9,.28,1),opacity .55s,filter .55s;will-change:transform;background:var(--surface-2)}
+.arc-card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arc-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-family:var(--font-display);font-size:1.2rem;text-align:left}
+.arc-card figcaption span{display:block;font-family:var(--font-body);font-size:.75rem;color:var(--primary-200);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.arc-card:focus-visible{outline:3px solid var(--primary-300);outline-offset:3px}
+.arc-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.arc-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.15rem;line-height:1;transition:border-color .2s,color .2s}
+.arc-btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.arc-dots{display:flex;gap:8px}
+.arc-dot{width:9px;height:9px;border-radius:50%;border:0;background:var(--neutral-600);cursor:pointer;padding:0}
+.arc-dot.active{background:var(--accent)}
+.arc-count{font-size:.85rem;color:var(--text-faint);min-width:52px;text-align:center}
+/* ============ FAN DECK (21st.dev id 43807, vanilla) ============ */
+.fan-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.fan-hint{text-align:center;color:var(--text-faint);font-size:.9rem;margin-bottom:8px}
+.fan-deck{position:relative;height:720px;max-width:860px;margin:0 auto;touch-action:pan-y}
+.fan-card{position:absolute;left:50%;top:30px;width:min(340px,86vw);margin-left:calc(min(340px,86vw)/-2);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .5s cubic-bezier(.22,.9,.28,1),box-shadow .5s;will-change:transform}
+.fan-card img{width:100%;aspect-ratio:16/9.5;object-fit:cover;pointer-events:none}
+.fan-body{padding:22px 22px 24px}
+.fan-body h3{font-size:1.6rem}
+.fan-body .from{color:var(--text-faint);font-size:.88rem}
+.fan-body .price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent-text);margin:8px 0 4px}
+.fan-body .price small{font-family:var(--font-body);font-size:.82rem;color:var(--text-muted);font-weight:400}
+.fan-body .line{color:var(--text-muted);font-size:.95rem}
+.fan-body ul{list-style:none;margin:14px 0 18px}
+.fan-body li{display:flex;gap:10px;padding:5px 0;color:var(--text-muted);font-size:.93rem}
+.fan-body li svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--success-500);margin-top:3px}
+.fan-body .btn{width:100%;justify-content:center}
+.fan-tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.fan-card.picked{box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px var(--accent)}
+.fan-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.sample-note{margin-top:22px;font-size:.85rem;color:var(--text-faint);text-align:center}
+/* Border beam on the featured (Portrait) fan card — rotating gold beam */
+@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.fan-card.beam{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,conic-gradient(from var(--beam-angle),var(--primary-500),var(--neutral-700) 22%,var(--primary-300) 50%,var(--neutral-700) 72%,var(--primary-500)) border-box;animation:beam-spin 4s linear infinite}
+@keyframes beam-spin{to{--beam-angle:360deg}}
+/* Magic card pointer spotlight (position comes from the card/cell itself — do NOT set position here, it would override .fan-card's absolute positioning) */
+.magic::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.14),transparent 65%);z-index:1}
+.magic:hover::before,.magic:focus-within::before{opacity:1}
+/* ============ BENTO GRID ============ */
+.bento{display:grid;grid-template-columns:1fr;gap:16px}
+.bento-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative}
+.bento-cell img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.bento-text{padding:26px 24px}
+.bento-text h3{font-size:1.45rem;margin-bottom:6px}
+.bento-text p{color:var(--text-muted);font-size:.96rem}
+.bento-text .big{font-family:var(--font-display);font-size:2.4rem;color:var(--accent-text);line-height:1}
+.bento-photo{min-height:260px}
+.bento-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-family:var(--font-display);font-size:1.2rem}
 /* ============ PROCESS ============ */
 .process{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.steps{display:grid;grid-template-columns:1fr;gap:20px;counter-reset:step}
+.steps{display:grid;grid-template-columns:1fr;gap:20px}
 .step{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px 24px}
 .step .num{font-family:var(--font-display);font-size:2.4rem;color:var(--accent-text);line-height:1}
 .step h3{margin:10px 0 6px;font-size:1.35rem}
 .step p{color:var(--text-muted);font-size:.96rem}
-/* ============ TESTIMONIALS ============ */
-.quotes{display:grid;grid-template-columns:1fr;gap:20px}
-.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
+/* ============ TESTIMONIAL MARQUEE ============ */
+.t-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.t-track{display:flex;gap:16px;width:max-content;animation:marquee 46s linear infinite}
+.t-marquee:hover .t-track{animation-play-state:paused}
+.quote{flex:0 0 min(380px,84vw);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
 .quote .stars{color:var(--accent);letter-spacing:.15em;font-size:1rem;margin-bottom:12px}
 .quote blockquote{font-family:var(--font-display);font-size:1.3rem;line-height:1.4;margin-bottom:14px}
 .quote cite{font-style:normal;color:var(--text-muted);font-size:.9rem}
 .quote cite strong{color:var(--text)}
-/* ============ BOOKING ============ */
+/* ============ BOOKING / QUOTE FORM ============ */
+.booking{background:var(--surface);border-top:1px solid var(--border)}
 .booking-grid{display:grid;grid-template-columns:1fr;gap:36px}
 .booking-info h2{font-size:clamp(1.9rem,5vw,2.5rem);margin:.35rem 0 .8rem}
 .booking-info p{color:var(--text-muted);margin-bottom:18px}
@@ -143,17 +178,28 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .contact-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;color:var(--text-muted)}
 .contact-list svg{width:20px;height:20px;flex:0 0 20px;stroke:var(--accent-text);margin-top:3px}
 .contact-list strong{color:var(--text)}
-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px}
+form{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
 .field label .req{color:var(--error-500)}
-.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font:inherit;padding:12px 14px}
+.field input,.field select,.field textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font:inherit;padding:12px 14px}
 .field input::placeholder,.field textarea::placeholder{color:var(--text-faint)}
 .field .hint{font-size:.82rem;color:var(--text-faint);margin-top:5px}
 .field .err{font-size:.85rem;color:var(--error-500);margin-top:5px;display:none}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error-500)}
 .field.invalid .err{display:block}
 .form-row{display:grid;grid-template-columns:1fr;gap:0 16px}
+.addons{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px}
+.addons legend{font-weight:600;font-size:.92rem;padding:0 6px}
+.addons label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-weight:400;font-size:.95rem;color:var(--text-muted)}
+.addons input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);flex:0 0 18px}
+.addons label span b{color:var(--text)}
+.estimate{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:16px}
+.estimate h3{font-size:1.1rem;margin-bottom:8px}
+.estimate .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:var(--text-muted);font-size:.95rem}
+.estimate .row.total{border-top:1px solid var(--border);margin-top:8px;padding-top:10px;color:var(--text);font-weight:700;font-size:1.05rem}
+.estimate .row.total strong{font-family:var(--font-display);color:var(--accent-text);font-size:1.35rem}
+.estimate .sample{font-size:.8rem;color:var(--text-faint);margin-top:6px}
 .form-success{display:none;background:var(--success-100);color:var(--success-700);border-radius:var(--radius-sm);padding:16px;margin-top:16px;font-weight:600}
 .form-success.show{display:block}
 /* ============ FOOTER ============ */
@@ -166,28 +212,28 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
 .foot-grid a{color:var(--text-muted);text-decoration:none}
 .foot-grid a:hover{color:var(--accent-text)}
 .foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);font-size:.83rem;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-/* ============ REVEAL (Motion-Driven style, disabled under reduced motion) ============ */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+/* ============ BLUR-FADE REVEALS ============ */
+.reveal{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;filter:blur(0)}
+  .marquee-track,.t-track{animation:none}
+  .btn-gold::after{display:none}
 }
-/* ============ RESPONSIVE ============ */
 @media (min-width:640px){
-  .proof-grid{grid-template-columns:repeat(4,1fr)}
-  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(4,1fr)}
   .form-row{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento-wide{grid-column:span 2}
 }
 @media (min-width:768px){
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
-  .pkg-grid{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
-  .quotes{grid-template-columns:repeat(3,1fr)}
   .booking-grid{grid-template-columns:.9fr 1.1fr}
   .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
   section{padding:88px 0}
+  .arc-stage{height:520px}
 }
 @media (max-width:860px){
   .nav-toggle{display:block}
@@ -197,11 +243,13 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
 }
 @media (min-width:1024px){
   .steps{grid-template-columns:repeat(4,1fr)}
+  .bento{grid-template-columns:repeat(3,1fr)}
+  .bento-wide{grid-column:span 2}
+  .bento-tall{grid-row:span 2}
 }
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
     <a class="wordmark" href="#top" aria-label="Pixel Perfect Studio — home">
@@ -211,9 +259,9 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#packages">Packages</a></li>
         <li><a href="#gallery">Portfolio</a></li>
-        <li><a href="#process">How it works</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#studio">The studio</a></li>
         <li><a href="#booking">Book a shoot</a></li>
       </ul>
     </nav>
@@ -224,10 +272,13 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
 </header>
 
 <main id="top">
-<!-- HERO -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
+<!-- SCROLL HERO (YRT style: one real photo, sticky, transforms as you scroll) -->
+<section class="hero-scroll" id="heroScroll" aria-labelledby="hero-title">
+  <div class="hero-sticky">
+    <div class="hero-photo" id="heroPhoto">
+      <img src="img/hero.jpg" alt="Nepali wedding couple at golden hour in front of the pink sandstone temple in Janakpur" fetchpriority="high">
+    </div>
+    <div class="hero-content" id="heroContent">
       <p class="eyebrow">Photography Studio &middot; Janakpur, Nepal</p>
       <h1 id="hero-title">Your wedding,<br><em>beautifully</em> photographed.</h1>
       <p class="lede">Wedding, portrait and event photography that feels like the day itself — warm, honest and timeless. One studio, one photographer, every frame finished by hand.</p>
@@ -239,140 +290,141 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
       </div>
       <p class="hero-note">No advance needed to enquire &middot; Reply within 24 hours</p>
     </div>
-    <div class="hero-visual">
-      <div class="frame">
-        <svg class="scene" viewBox="0 0 800 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5E79A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset="1" stop-color="#574215"/></linearGradient>
-            <radialGradient id="sun" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#FFF7D6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF7D6" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="800" height="680" fill="url(#sky)"/>
-          <circle cx="400" cy="290" r="180" fill="url(#sun)"/>
-          <circle cx="400" cy="290" r="72" fill="#FFF3C4"/>
-          <path d="M0 470 Q200 420 400 470 T800 470 V680 H0 Z" fill="#3F3F46" opacity=".55"/>
-          <path d="M0 520 Q220 470 430 520 T800 520 V680 H0 Z" fill="#27272A" opacity=".8"/>
-          <path d="M0 580 Q260 540 520 580 T800 580 V680 H0 Z" fill="#18181B"/>
-          <g fill="#FAF3C8"><circle cx="330" cy="560" r="26"/><circle cx="352" cy="548" r="20"/><path d="M330 586 L318 640 L342 640 Z"/></g>
-          <g fill="#EED963"><circle cx="452" cy="552" r="24"/><circle cx="472" cy="542" r="18"/><path d="M452 576 L440 640 L464 640 Z"/></g>
-          <g stroke="#FAF3C8" stroke-width="3" fill="none" opacity=".9"><path d="M330 560 C360 500 420 500 452 552"/></g>
-          <circle cx="330" cy="560" r="34" fill="none" stroke="#FAF3C8" stroke-width="2" opacity=".6"/>
-          <circle cx="452" cy="552" r="34" fill="none" stroke="#EED963" stroke-width="2" opacity=".6"/>
-          <g fill="#FFF7D6" opacity=".85"><circle cx="120" cy="140" r="3"/><circle cx="210" cy="90" r="2.5"/><circle cx="640" cy="120" r="3"/><circle cx="700" cy="200" r="2.5"/><circle cx="90" cy="260" r="2.5"/></g>
-        </svg>
-        <div class="tape">Wedding &middot; Janakpur</div>
-        <div class="caption">Golden hour, Janaki Mandir
-          <span>Wedding &middot; Shot on 85mm</span>
-        </div>
-      </div>
-      <div class="badge-float" aria-label="Average rating 4.9 out of 5">
-        <strong>4.9 / 5</strong><span>average client rating</span>
-      </div>
+    <p class="hero-caption" id="heroCaption">Golden hour, Janaki Mandir<span>Wedding &middot; Shot on 85mm</span></p>
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">Scroll
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
     </div>
-  </div>
-  <div class="scroll-cue"><a href="#packages">Scroll
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
 </section>
 
-<!-- PROOF -->
-<section class="proof" aria-label="Studio in numbers">
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack">
+    <span>Weddings</span><span>Portraits</span><span>Engagements</span><span>Family</span><span>Events</span><span>Golden hour</span><span>Fine-art albums</span><span>Janakpur</span>
+  </div></div>
+</div>
+
+<!-- STATS (number ticker) -->
+<section class="stats" aria-label="Studio in numbers">
   <div class="wrap">
-    <div class="proof-grid reveal">
-      <div class="proof-cell"><strong>250+</strong><span>weddings photographed</span></div>
-      <div class="proof-cell"><strong>12 yrs</strong><span>behind the camera</span></div>
-      <div class="proof-cell"><strong>40k+</strong><span>photos delivered</span></div>
-      <div class="proof-cell"><strong>7 days</strong><span>average delivery time</span></div>
+    <div class="stats-grid reveal">
+      <div class="stat-cell"><strong><span class="ticker" data-target="250" data-suffix="+">0</span></strong><span>weddings photographed</span></div>
+      <div class="stat-cell"><strong><span class="ticker" data-target="12" data-suffix=" yrs">0</span></strong><span>behind the camera</span></div>
+      <div class="stat-cell"><strong><span class="ticker" data-target="40000" data-suffix="+">0</span></strong><span>photos delivered</span></div>
+      <div class="stat-cell"><strong><span class="ticker" data-target="7" data-suffix=" days">0</span></strong><span>average delivery time</span></div>
     </div>
   </div>
 </section>
 
-<!-- PACKAGES -->
-<section class="packages" id="packages" aria-labelledby="pkg-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Packages &amp; pricing</p>
-      <h2 id="pkg-title">Simple packages, <span class="script">honest prices.</span></h2>
-      <p>Every package includes edited, high-resolution photos delivered in an online gallery. Travel within Janakpur is included.</p>
-    </div>
-    <div class="pkg-grid">
-      <article class="pkg reveal">
-        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/><circle cx="12" cy="11" r="2.4"/></svg></div>
-        <h3>Wedding</h3>
-        <p class="from">Full-day coverage, two photographers</p>
-        <p class="price">NPR 45,000 <small>from &middot; SAMPLE</small></p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>8 hours of coverage, ceremony to reception</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>400+ edited photos in an online gallery</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Couple portrait session at golden hour</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Printed album (30 pages) included</li>
-        </ul>
-        <a class="btn btn-ghost" href="#booking" data-package="Wedding">Enquire about Wedding</a>
-      </article>
-      <article class="pkg featured reveal">
-        <span class="tag">Most booked</span>
-        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></div>
-        <h3>Portrait</h3>
-        <p class="from">Individuals, couples &amp; families</p>
-        <p class="price">NPR 8,000 <small>from &middot; SAMPLE</small></p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>2-hour session at the studio or on location</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>60+ edited photos in an online gallery</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Two outfit changes, guided posing</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 fine-art prints (8&times;10) included</li>
-        </ul>
-        <a class="btn btn-gold" href="#booking" data-package="Portrait">Enquire about Portrait</a>
-      </article>
-      <article class="pkg reveal">
-        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3>Event</h3>
-        <p class="from">Birthdays, engagements &amp; corporate</p>
-        <p class="price">NPR 25,000 <small>from &middot; SAMPLE</small></p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 hours of candid + group coverage</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>250+ edited photos in an online gallery</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Same-day teaser set (20 photos)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Highlight reel of the day&rsquo;s best moments</li>
-        </ul>
-        <a class="btn btn-ghost" href="#booking" data-package="Event">Enquire about Event</a>
-      </article>
-    </div>
-    <p class="sample-note reveal">All prices shown are SAMPLE prices for this demo website and are not real quotes. Final pricing depends on the date, location and hours needed — ask us for a confirmed quote.</p>
-  </div>
-</section>
-
-<!-- GALLERY -->
+<!-- ARC GALLERY (21st.dev Arc Gallery id 5509, recreated in vanilla JS) -->
 <section id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Portfolio</p>
       <h2 id="gallery-title">Recent work, <span class="script">in frames.</span></h2>
-      <p>A few favourite frames from weddings, portraits and events across Janakpur. (Illustrated placeholders — the real gallery is filled with client photos.)</p>
+      <p>Drag the gallery, tap a photo, or use the arrows — the frame in the middle is the one in focus. Real work from weddings, portraits and events across Janakpur.</p>
     </div>
-    <div class="gallery-grid">
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#574215"/><circle cx="200" cy="170" r="110" fill="#D4AF37" opacity=".55"/><circle cx="200" cy="170" r="70" fill="#F5E79A" opacity=".7"/><path d="M0 460 V330 Q100 280 200 330 T400 330 V460 Z" fill="#18181B"/><g fill="#FAF3C8"><circle cx="170" cy="300" r="18"/><circle cx="228" cy="296" r="16"/></g><path d="M170 300 C190 260 210 260 228 296" stroke="#FAF3C8" stroke-width="3" fill="none"/></svg>
-        <figcaption>Wedding &middot; Janaki Mandir<span>Golden hour ceremony</span></figcaption>
-      </figure>
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#27272A"/><circle cx="200" cy="180" r="95" fill="#3F3F46"/><circle cx="200" cy="160" r="42" fill="#EED963"/><path d="M110 460 Q120 300 200 300 Q280 300 290 460 Z" fill="#D4AF37"/><path d="M200 300 L200 460" stroke="#96751F" stroke-width="4"/></svg>
-        <figcaption>Portrait &middot; Studio<span>Classic light, one subject</span></figcaption>
-      </figure>
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#96751F"/><rect y="300" width="400" height="160" fill="#18181B"/><g fill="#F5E79A"><circle cx="90" cy="330" r="16"/><circle cx="150" cy="310" r="20"/><circle cx="215" cy="335" r="15"/><circle cx="290" cy="315" r="19"/><circle cx="345" cy="340" r="14"/></g><path d="M0 300 Q200 260 400 300" stroke="#FAF3C8" stroke-width="3" fill="none" opacity=".7"/><circle cx="200" cy="140" r="60" fill="#FAF3C8" opacity=".9"/></svg>
-        <figcaption>Event &middot; Reception<span>An evening full of dancing</span></figcaption>
-      </figure>
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#3F3F46"/><circle cx="200" cy="200" r="120" fill="#D4AF37" opacity=".4"/><path d="M60 460 Q200 240 340 460 Z" fill="#18181B"/><circle cx="160" cy="330" r="20" fill="#FAF3C8"/><circle cx="240" cy="330" r="20" fill="#EED963"/></svg>
-        <figcaption>Wedding &middot; Baraat<span>The groom arrives in style</span></figcaption>
-      </figure>
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#75591A"/><circle cx="200" cy="190" r="100" fill="#FAF3C8" opacity=".25"/><path d="M0 460 V360 Q120 300 200 360 T400 360 V460 Z" fill="#0C0C0C"/><circle cx="200" cy="330" r="34" fill="#F5E79A"/><path d="M200 364 L200 460" stroke="#F5E79A" stroke-width="6"/></svg>
-        <figcaption>Portrait &middot; Family<span>Three generations, one frame</span></figcaption>
-      </figure>
-      <figure class="shot reveal" tabindex="0">
-        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#18181B"/><g fill="#D4AF37" opacity=".85"><circle cx="100" cy="120" r="4"/><circle cx="180" cy="80" r="3"/><circle cx="280" cy="110" r="4"/><circle cx="330" cy="180" r="3"/><circle cx="70" cy="220" r="3"/></g><rect x="110" y="220" width="180" height="130" rx="8" fill="#27272A" stroke="#D4AF37" stroke-width="2"/><circle cx="200" cy="285" r="34" fill="none" stroke="#EED963" stroke-width="3"/><circle cx="200" cy="285" r="10" fill="#EED963"/><path d="M110 350 L290 350" stroke="#D4AF37" stroke-width="2"/></svg>
-        <figcaption>Event &middot; Corporate<span>Product launch, Janakpur</span></figcaption>
-      </figure>
+  </div>
+  <div class="wrap arc-wrap reveal">
+    <div class="arc-stage" id="arcStage" role="region" aria-roledescription="carousel" aria-label="Portfolio gallery — drag or use arrow keys">
+      <figure class="arc-card" tabindex="0" data-i="0"><img src="img/arc-wedding.jpg" alt="Bride and groom exchanging marigold garlands at their wedding ceremony" loading="lazy"><figcaption>Wedding &middot; The garlands<span>Ceremony</span></figcaption></figure>
+      <figure class="arc-card" tabindex="0" data-i="1"><img src="img/arc-portrait.jpg" alt="Studio portrait of a young Nepali woman in a maroon sari with golden rim light" loading="lazy"><figcaption>Portrait &middot; Studio light<span>Classic portrait</span></figcaption></figure>
+      <figure class="arc-card" tabindex="0" data-i="2"><img src="img/arc-event.jpg" alt="Guests dancing joyfully at a wedding reception under golden string lights" loading="lazy"><figcaption>Event &middot; Reception<span>An evening full of dancing</span></figcaption></figure>
+      <figure class="arc-card" tabindex="0" data-i="3"><img src="img/arc-baraat.jpg" alt="Groom riding a decorated white horse in the baraat procession at dusk" loading="lazy"><figcaption>Wedding &middot; Baraat<span>The groom arrives in style</span></figcaption></figure>
+      <figure class="arc-card" tabindex="0" data-i="4"><img src="img/arc-family.jpg" alt="Three generations of a Nepali family posing together in a garden at golden hour" loading="lazy"><figcaption>Portrait &middot; Family<span>Three generations, one frame</span></figcaption></figure>
+      <figure class="arc-card" tabindex="0" data-i="5"><img src="img/arc-studio.jpg" alt="Photographer at work in the studio with softbox lights and a couple posing" loading="lazy"><figcaption>Behind the scenes &middot; The studio<span>How a session looks</span></figcaption></figure>
+    </div>
+    <div class="arc-nav">
+      <button class="arc-btn" id="arcPrev" aria-label="Previous photo">&#8249;</button>
+      <div class="arc-dots" id="arcDots" role="tablist" aria-label="Choose a photo"></div>
+      <span class="arc-count" id="arcCount" aria-live="polite">1 / 6</span>
+      <button class="arc-btn" id="arcNext" aria-label="Next photo">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAN DECK PACKAGES (21st.dev Fan Deck id 43807, recreated in vanilla JS) -->
+<section class="fan-section" id="packages" aria-labelledby="pkg-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Packages &amp; pricing</p>
+      <h2 id="pkg-title">Simple packages, <span class="script">honest prices.</span></h2>
+      <p>Every package includes edited, high-resolution photos delivered in an online gallery. Travel within Janakpur is included. Hover over the deck to fan the cards — pick one to bring it to the front.</p>
+    </div>
+    <p class="fan-hint" id="fanHint">Hover or tap the deck to fan the cards &middot; tap a card to pick it</p>
+    <div class="fan-deck reveal" id="fanDeck" role="region" aria-roledescription="card deck" aria-label="Photography packages — use arrow keys to pick a package">
+      <article class="fan-card magic" tabindex="0" data-i="0" data-base="45000" data-name="Wedding">
+        <img src="img/pkg-wedding.jpg" alt="Henna-decorated bride's hand holding the groom's hand" loading="lazy">
+        <div class="fan-body">
+          <h3>Wedding</h3>
+          <p class="from">Full-day coverage, two photographers</p>
+          <p class="price">NPR 45,000 <small>from &middot; SAMPLE</small></p>
+          <p class="line">The whole day, from first light to last dance.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>8 hours of coverage, ceremony to reception</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>400+ edited photos in an online gallery</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Couple portrait session at golden hour</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Printed album (30 pages) included</li>
+          </ul>
+          <a class="btn btn-ghost" href="#booking" data-package="Wedding">Enquire about Wedding</a>
+        </div>
+      </article>
+      <article class="fan-card beam magic" tabindex="0" data-i="1" data-base="8000" data-name="Portrait">
+        <span class="fan-tag">Most booked</span>
+        <img src="img/pkg-portrait.jpg" alt="Young couple laughing together in golden evening light" loading="lazy">
+        <div class="fan-body">
+          <h3>Portrait</h3>
+          <p class="from">Individuals, couples &amp; families</p>
+          <p class="price">NPR 8,000 <small>from &middot; SAMPLE</small></p>
+          <p class="line">Two relaxed hours, guided posing, real smiles.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>2-hour session at the studio or on location</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>60+ edited photos in an online gallery</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Two outfit changes, guided posing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 fine-art prints (8&times;10) included</li>
+          </ul>
+          <a class="btn btn-gold" href="#booking" data-package="Portrait">Enquire about Portrait</a>
+        </div>
+      </article>
+      <article class="fan-card magic" tabindex="0" data-i="2" data-base="25000" data-name="Event">
+        <img src="img/pkg-event.jpg" alt="A child blowing out birthday candles surrounded by smiling family" loading="lazy">
+        <div class="fan-body">
+          <h3>Event</h3>
+          <p class="from">Birthdays, engagements &amp; corporate</p>
+          <p class="price">NPR 25,000 <small>from &middot; SAMPLE</small></p>
+          <p class="line">Candid coverage that keeps the energy of the day.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 hours of candid + group coverage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>250+ edited photos in an online gallery</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Same-day teaser set (20 photos)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Highlight reel of the day&rsquo;s best moments</li>
+          </ul>
+          <a class="btn btn-ghost" href="#booking" data-package="Event">Enquire about Event</a>
+        </div>
+      </article>
+    </div>
+    <div class="fan-nav">
+      <button class="arc-btn" id="fanPrev" aria-label="Previous package">&#8249;</button>
+      <span class="arc-count" id="fanCount" aria-live="polite">Portrait &middot; most booked</span>
+      <button class="arc-btn" id="fanNext" aria-label="Next package">&#8250;</button>
+    </div>
+    <p class="sample-note reveal">All prices shown are SAMPLE prices for this demo website and are not real quotes. Final pricing depends on the date, location and hours needed — ask us for a confirmed quote.</p>
+  </div>
+</section>
+
+<!-- BENTO GRID -->
+<section id="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The studio</p>
+      <h2 id="studio-title">Why couples <span class="script">choose us.</span></h2>
+    </div>
+    <div class="bento">
+      <div class="bento-cell bento-photo bento-wide magic reveal"><img src="img/arc-studio.jpg" alt="Photographer at work in the Pixel Perfect studio with softbox lights" loading="lazy"><div class="cap">A real studio, not a spare room<span>Softboxes, backdrops &amp; guided posing</span></div></div>
+      <div class="bento-cell bento-text magic reveal"><p class="big">7 days</p><h3>Fast delivery</h3><p>Your edited gallery is ready within a week — teasers the same evening for events.</p></div>
+      <div class="bento-cell bento-photo magic reveal"><img src="img/bento-gear.jpg" alt="Professional camera body, lenses and memory cards laid out on dark slate" loading="lazy"><div class="cap">Pro gear, backup everything<span>Two bodies, two card slots</span></div></div>
+      <div class="bento-cell bento-photo magic reveal"><img src="img/bento-album.jpg" alt="Open fine-art wedding album with linen pages on a dark wooden table" loading="lazy"><div class="cap">Albums that last<span>Fine-art linen, printed to keep</span></div></div>
+      <div class="bento-cell bento-text magic reveal"><p class="big">4.9 / 5</p><h3>Average rating</h3><p>From the couples and families we have photographed across Janakpur.</p></div>
     </div>
   </div>
 </section>
@@ -393,32 +445,35 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- TESTIMONIAL MARQUEE -->
 <section aria-labelledby="quotes-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Kind words</p>
       <h2 id="quotes-title">What clients <span class="script">say about us.</span></h2>
     </div>
-    <div class="quotes">
-      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They caught moments we didn&rsquo;t even know happened. My mother cried when she saw the album.&rdquo;</blockquote><cite><strong>Anita &amp; Ramesh</strong> &middot; Wedding, Janakpur</cite></article>
-      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Our daughter was shy in front of every camera — except theirs. The portraits are on every wall at home now.&rdquo;</blockquote><cite><strong>Sarita K.</strong> &middot; Family portrait</cite></article>
-      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Teaser photos the same evening, full gallery in a week. Our whole team looked like a magazine shoot.&rdquo;</blockquote><cite><strong>Bikash M.</strong> &middot; Corporate event</cite></article>
+  </div>
+  <div class="t-marquee reveal" aria-label="Client testimonials">
+    <div class="t-track" id="tTrack">
+      <article class="quote"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They caught moments we didn&rsquo;t even know happened. My mother cried when she saw the album.&rdquo;</blockquote><cite><strong>Anita &amp; Ramesh</strong> &middot; Wedding, Janakpur</cite></article>
+      <article class="quote"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Our daughter was shy in front of every camera — except theirs. The portraits are on every wall at home now.&rdquo;</blockquote><cite><strong>Sarita K.</strong> &middot; Family portrait</cite></article>
+      <article class="quote"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Teaser photos the same evening, full gallery in a week. Our whole team looked like a magazine shoot.&rdquo;</blockquote><cite><strong>Bikash M.</strong> &middot; Corporate event</cite></article>
+      <article class="quote"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Calm, patient and everywhere at once. The baraat photos are the ones we show everyone.&rdquo;</blockquote><cite><strong>Priya &amp; Sujan</strong> &middot; Wedding, Janakpur</cite></article>
     </div>
   </div>
 </section>
 
-<!-- BOOKING -->
-<section class="booking" id="booking" aria-labelledby="booking-title" style="background:var(--surface);border-top:1px solid var(--border)">
+<!-- BOOKING / QUOTE FORM with live price estimate -->
+<section class="booking" id="booking" aria-labelledby="booking-title">
   <div class="wrap booking-grid">
     <div class="booking-info reveal">
       <p class="eyebrow">Book a shoot</p>
       <h2 id="booking-title">Check your date.<br><span class="script">It takes a minute.</span></h2>
-      <p>Fill in the form and we will call you back within 24 hours to confirm availability and a final quote. No payment is needed to enquire.</p>
+      <p>Fill in the form and we will call you back within 24 hours to confirm availability and a final quote. No payment is needed to enquire. Pick a package and extras below — the estimate updates live.</p>
       <ul class="contact-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span><strong>Phone (sample):</strong> 98XXXXXXXX<br>Call or WhatsApp, 9 AM &ndash; 7 PM</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span><strong>Phone (sample):</strong> 98XXXXXXXX<br>Call or WhatsApp</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Studio:</strong> Ramanand Chowk, Janakpurdham, Dhanusha, Nepal</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Hours:</strong> Sun &ndash; Fri, 9:00 AM &ndash; 7:00 PM<br>Saturday by appointment</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Hours:</strong> Call to confirm</span></li>
       </ul>
     </div>
     <form id="enquiryForm" class="reveal" novalidate>
@@ -450,6 +505,20 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
           <p class="err">Please pick a future date.</p>
         </div>
       </div>
+      <fieldset class="addons" id="addons">
+        <legend>Extras (SAMPLE prices)</legend>
+        <label><input type="checkbox" class="addon" data-price="12000" data-label="Second photographer"> <span><b>Second photographer</b> — + NPR 12,000</span></label>
+        <label><input type="checkbox" class="addon" data-price="6000" data-label="Printed album (30 pages)"> <span><b>Printed album (30 pages)</b> — + NPR 6,000</span></label>
+        <label><input type="checkbox" class="addon" data-price="5000" data-label="Extra hour of coverage"> <span><b>Extra hour of coverage</b> — + NPR 5,000</span></label>
+        <label><input type="checkbox" class="addon" data-price="4000" data-label="Same-day teaser set"> <span><b>Same-day teaser set (20 photos)</b> — + NPR 4,000</span></label>
+      </fieldset>
+      <div class="estimate" id="estimate" aria-live="polite">
+        <h3>Your estimate</h3>
+        <div class="row"><span id="estBaseLabel">Portrait package (from)</span><span id="estBase">NPR 8,000</span></div>
+        <div id="estAddonRows"></div>
+        <div class="row total"><span>Estimated total</span><strong id="estTotal">NPR 8,000</strong></div>
+        <p class="sample">SAMPLE estimate only — not a real quote. The studio confirms the final price after your enquiry.</p>
+      </div>
       <div class="field">
         <label for="message">Tell us about your day</label>
         <textarea id="message" name="message" rows="4" placeholder="Venue, number of guests, anything special you want captured&hellip;"></textarea>
@@ -477,9 +546,9 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
       <div>
         <h3>Explore</h3>
         <ul>
-          <li><a href="#packages">Packages &amp; pricing</a></li>
           <li><a href="#gallery">Portfolio</a></li>
-          <li><a href="#process">How it works</a></li>
+          <li><a href="#packages">Packages &amp; pricing</a></li>
+          <li><a href="#studio">The studio</a></li>
           <li><a href="#booking">Book a shoot</a></li>
         </ul>
       </div>
@@ -488,7 +557,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
         <ul>
           <li>Ramanand Chowk, Janakpurdham</li>
           <li>Phone (sample): 98XXXXXXXX</li>
-          <li>Sun &ndash; Fri, 9 AM &ndash; 7 PM</li>
+          <li>Hours: Call to confirm</li>
         </ul>
       </div>
     </div>
@@ -498,11 +567,14 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
     </div>
   </div>
 </footer>
-
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script>
 (function(){
   "use strict";
-  /* Mobile nav */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt=function(n){return "NPR "+n.toLocaleString("en-US");};
+
+  /* ---------- Mobile nav ---------- */
   var toggle=document.getElementById("navToggle"), links=document.getElementById("navLinks");
   if(toggle&&links){
     toggle.addEventListener("click",function(){
@@ -514,23 +586,229 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
       if(e.target.tagName==="A"){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");}
     });
   }
-  /* Package pre-select from package buttons */
-  var pkg=document.getElementById("package");
-  document.querySelectorAll("[data-package]").forEach(function(a){
-    a.addEventListener("click",function(){ if(pkg){pkg.value=a.getAttribute("data-package");} });
-  });
-  /* Scroll reveal (skipped under reduced motion by CSS) */
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Scroll hero (YRT style) ---------- */
+  var heroSec=document.getElementById("heroScroll"), heroPhoto=document.getElementById("heroPhoto"),
+      heroContent=document.getElementById("heroContent"), heroCaption=document.getElementById("heroCaption"),
+      scrollCue=document.getElementById("scrollCue");
+  function heroTick(){
+    if(reduce||!heroSec){return;}
+    var rect=heroSec.getBoundingClientRect();
+    var total=rect.height-window.innerHeight;
+    var p=Math.min(1,Math.max(0,-rect.top/total));
+    heroPhoto.style.transform="scale("+(1+p*0.16)+") translateY("+(p*40)+"px)";
+    heroContent.style.transform="translateY("+(-p*90)+"px)";
+    heroContent.style.opacity=String(1-p*1.15);
+    heroCaption.style.opacity=String(Math.max(0,(p-0.45)/0.55));
+    scrollCue.style.opacity=String(1-p*4);
+  }
+  if(!reduce){window.addEventListener("scroll",heroTick,{passive:true});heroTick();}
+
+  /* ---------- Marquee: duplicate track for a seamless loop ---------- */
+  var mt=document.getElementById("marqueeTrack");
+  if(mt){mt.innerHTML+=mt.innerHTML;}
+  var tt=document.getElementById("tTrack");
+  if(tt){tt.innerHTML+=tt.innerHTML;}
+
+  /* ---------- Number tickers ---------- */
+  function tick(el){
+    var target=parseInt(el.getAttribute("data-target"),10), suffix=el.getAttribute("data-suffix")||"";
+    if(reduce){el.textContent=target.toLocaleString("en-US")+suffix;return;}
+    var start=null, dur=1400;
+    function step(ts){
+      if(!start){start=ts;}
+      var k=Math.min(1,(ts-start)/dur), e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(target*e).toLocaleString("en-US")+suffix;
+      if(k<1){requestAnimationFrame(step);}
+    }
+    requestAnimationFrame(step);
+  }
+  var tickers=document.querySelectorAll(".ticker");
+  if("IntersectionObserver" in window){
+    var tio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){tick(en.target);tio.unobserve(en.target);}});
+    },{threshold:.5});
+    tickers.forEach(function(el){tio.observe(el);});
+  }else{tickers.forEach(tick);}
+
+  /* ---------- Blur-fade scroll reveals ---------- */
   var items=document.querySelectorAll(".reveal");
   if(!reduce && "IntersectionObserver" in window){
     var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);} });
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
     },{threshold:.12});
     items.forEach(function(el){io.observe(el);});
-  }else{
-    items.forEach(function(el){el.classList.add("in");});
+  }else{items.forEach(function(el){el.classList.add("in");});}
+
+  /* ---------- Arc Gallery (21st.dev id 5509, vanilla) ---------- */
+  var stage=document.getElementById("arcStage");
+  if(stage){
+    var cards=Array.prototype.slice.call(stage.querySelectorAll(".arc-card"));
+    var dotsBox=document.getElementById("arcDots"), countEl=document.getElementById("arcCount");
+    var n=cards.length, center=0, target=0, raf=null;
+    cards.forEach(function(c,i){
+      var d=document.createElement("button");
+      d.className="arc-dot";d.setAttribute("role","tab");d.setAttribute("aria-label","Photo "+(i+1)+" of "+n);
+      d.addEventListener("click",function(){goTo(i);});
+      dotsBox.appendChild(d);
+    });
+    var dots=Array.prototype.slice.call(dotsBox.children);
+    function layout(){
+      cards.forEach(function(c,i){
+        var off=i-center;
+        var a=Math.abs(off);
+        if(a>2.6){c.style.opacity="0";c.style.pointerEvents="none";c.style.visibility="hidden";}
+        else{
+          c.style.visibility="visible";c.style.pointerEvents="auto";
+          var x=off*36, y=Math.pow(a,2)*34, rot=off*-7, s=1-Math.min(a*0.13,0.42);
+          c.style.transform="translateX("+x+"%) translateY("+y+"px) rotate("+rot+"deg) scale("+s+")";
+          c.style.zIndex=String(100-Math.round(a*10));
+          c.style.opacity=String(1-Math.max(0,a-1.4)*0.45);
+          c.style.filter="blur("+(Math.max(0,a-1)*1.2)+"px) brightness("+(1-Math.min(a*0.12,0.3))+")";
+          c.setAttribute("aria-hidden",a>0.6?"true":"false");
+        }
+      });
+      dots.forEach(function(d,i){d.classList.toggle("active",i===Math.round(center));});
+      countEl.textContent=(Math.round(center)+1)+" / "+n;
+    }
+    function animate(){
+      center+=(target-center)*0.14;
+      if(Math.abs(target-center)<0.002){center=target;layout();raf=null;return;}
+      layout();raf=requestAnimationFrame(animate);
+    }
+    function goTo(i){
+      target=Math.max(0,Math.min(n-1,i));
+      if(reduce){center=target;layout();return;}
+      if(!raf){raf=requestAnimationFrame(animate);}
+    }
+    document.getElementById("arcPrev").addEventListener("click",function(){goTo(Math.round(target)-1);});
+    document.getElementById("arcNext").addEventListener("click",function(){goTo(Math.round(target)+1);});
+    cards.forEach(function(c,i){
+      c.addEventListener("click",function(){if(Math.round(center)!==i){goTo(i);}});
+      c.addEventListener("keydown",function(e){
+        if(e.key==="ArrowLeft"){e.preventDefault();goTo(Math.round(target)-1);}
+        if(e.key==="ArrowRight"){e.preventDefault();goTo(Math.round(target)+1);}
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();goTo(i);}
+      });
+    });
+    stage.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){e.preventDefault();goTo(Math.round(target)-1);}
+      if(e.key==="ArrowRight"){e.preventDefault();goTo(Math.round(target)+1);}
+    });
+    var dragging=false,startX=0,startCenter=0,moved=0;
+    stage.addEventListener("pointerdown",function(e){
+      dragging=true;moved=0;startX=e.clientX;startCenter=target;stage.classList.add("dragging");
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove",function(e){
+      if(!dragging){return;}
+      var dx=e.clientX-startX;moved=dx;
+      target=Math.max(0,Math.min(n-1,startCenter-dx/(stage.clientWidth*0.32)));
+      if(!raf&&!reduce){raf=requestAnimationFrame(animate);}
+      if(reduce){center=target;layout();}
+    });
+    function endDrag(){
+      if(!dragging){return;}
+      dragging=false;stage.classList.remove("dragging");
+      if(Math.abs(moved)<8){return;}
+      goTo(Math.round(target));
+    }
+    stage.addEventListener("pointerup",endDrag);
+    stage.addEventListener("pointercancel",endDrag);
+    layout();
   }
-  /* Enquiry form validation (demo: no network send) */
+
+  /* ---------- Fan Deck (21st.dev id 43807, vanilla) ---------- */
+  var deck=document.getElementById("fanDeck");
+  if(deck){
+    var fcards=Array.prototype.slice.call(deck.querySelectorAll(".fan-card"));
+    var fanCount=document.getElementById("fanCount");
+    var picked=1, fanned=false;
+    var coarse=window.matchMedia("(pointer: coarse)").matches;
+    function fanLayout(){
+      fcards.forEach(function(c,i){
+        var rel=i-picked;
+        var baseRot=(i-1)*-16, baseX=(i-1)*46, baseY=Math.abs(i-1)*26;
+        if(!fanned){
+          c.style.transform="translateX("+(i-1)*7+"px) translateY("+(i-1)*5+"px) rotate("+(i-1)*2.5+"deg)";
+          c.style.zIndex=String(10+i);
+        }else if(i===picked){
+          c.style.transform="translateX("+baseX+"px) translateY(-26px) rotate(0deg) scale(1.06)";
+          c.style.zIndex="30";
+        }else{
+          c.style.transform="translateX("+baseX+"px) translateY("+baseY+"px) rotate("+baseRot+"deg)";
+          c.style.zIndex=String(20-Math.abs(rel));
+        }
+        c.classList.toggle("picked",i===picked);
+        c.setAttribute("aria-pressed",i===picked?"true":"false");
+      });
+      var name=fcards[picked].getAttribute("data-name");
+      fanCount.textContent=name+(picked===1?" · most booked":"");
+    }
+    function setPicked(i){
+      picked=(i+fcards.length)%fcards.length;fanned=true;fanLayout();
+    }
+    deck.addEventListener("mouseenter",function(){fanned=true;fanLayout();});
+    deck.addEventListener("mouseleave",function(){fanned=false;fanLayout();});
+    deck.addEventListener("focusin",function(){fanned=true;fanLayout();});
+    deck.addEventListener("focusout",function(e){if(!deck.contains(e.relatedTarget)){fanned=false;fanLayout();}});
+    fcards.forEach(function(c,i){
+      c.addEventListener("click",function(e){
+        if(e.target.closest("a")){return;}
+        if(!fanned){fanned=true;fanLayout();return;}
+        setPicked(i);
+      });
+      c.addEventListener("keydown",function(e){
+        if(e.key==="ArrowLeft"){e.preventDefault();setPicked(picked-1);}
+        if(e.key==="ArrowRight"){e.preventDefault();setPicked(picked+1);}
+        if(e.key==="Enter"&&e.target===c){e.preventDefault();setPicked(i);}
+      });
+    });
+    document.getElementById("fanPrev").addEventListener("click",function(){setPicked(picked-1);});
+    document.getElementById("fanNext").addEventListener("click",function(){setPicked(picked+1);});
+    var fStartX=0;
+    deck.addEventListener("pointerdown",function(e){fStartX=e.clientX;});
+    deck.addEventListener("pointerup",function(e){
+      var dx=e.clientX-fStartX;
+      if(Math.abs(dx)>50){setPicked(picked+(dx<0?1:-1));}
+    });
+    if(coarse){fanned=true;}
+    fanLayout();
+  }
+
+  /* ---------- Magic-card pointer spotlight ---------- */
+  document.querySelectorAll(".magic").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    });
+  });
+
+  /* ---------- Live price estimate + enquiry form ---------- */
+  var BASE={Wedding:45000,Portrait:8000,Event:25000,Other:0};
+  var pkg=document.getElementById("package");
+  var estBaseLabel=document.getElementById("estBaseLabel"), estBase=document.getElementById("estBase"),
+      estAddonRows=document.getElementById("estAddonRows"), estTotal=document.getElementById("estTotal");
+  function updateEstimate(){
+    var key=pkg.value, base=BASE[key]||0, total=base, rows="";
+    document.querySelectorAll(".addon:checked").forEach(function(cb){
+      var p=parseInt(cb.getAttribute("data-price"),10);
+      total+=p;
+      rows+='<div class="row"><span>'+cb.getAttribute("data-label")+'</span><span>+ '+fmt(p)+'</span></div>';
+    });
+    estBaseLabel.textContent=key==="Other"?"Custom package — quoted after enquiry":key+" package (from)";
+    estBase.textContent=key==="Other"?"To be quoted":fmt(base);
+    estAddonRows.innerHTML=rows;
+    estTotal.textContent=key==="Other"?"To be quoted":fmt(total);
+  }
+  pkg.addEventListener("change",updateEstimate);
+  document.querySelectorAll(".addon").forEach(function(cb){cb.addEventListener("change",updateEstimate);});
+  updateEstimate();
+  document.querySelectorAll("[data-package]").forEach(function(a){
+    a.addEventListener("click",function(){pkg.value=a.getAttribute("data-package");updateEstimate();});
+  });
+
   var form=document.getElementById("enquiryForm");
   function setInvalid(id,bad){var f=document.getElementById(id);if(f){f.classList.toggle("invalid",bad);}return !bad;}
   form.addEventListener("submit",function(e){
