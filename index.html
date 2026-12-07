@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Perfect Studio — Wedding, Portrait &amp; Event Photography in Janakpur</title>
+<meta name="description" content="Pixel Perfect Studio — a photography studio in Janakpur, Nepal. Wedding, portrait and event photography packages. Demo website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN TOKENS (Lesson 1: one primary in 10 shades + one neutral scale) ============ */
+:root{
+  /* Primary — warm gold (brand accent), 50–900, 500 = base */
+  --primary-50:#FDF9E7; --primary-100:#FAF3C8; --primary-200:#F5E79A; --primary-300:#EED963;
+  --primary-400:#E5C93A; --primary-500:#D4AF37; --primary-600:#B8932A; --primary-700:#96751F;
+  --primary-800:#75591A; --primary-900:#574215;
+  /* Neutral — warm zinc greys, 50–900 */
+  --neutral-50:#FAFAF9; --neutral-100:#F4F4F5; --neutral-200:#E4E4E7; --neutral-300:#D4D4D8;
+  --neutral-400:#A1A1AA; --neutral-500:#71717A; --neutral-600:#52525B; --neutral-700:#3F3F46;
+  --neutral-800:#27272A; --neutral-900:#18181B; --neutral-950:#0C0C0C;
+  /* Semantic */
+  --success-100:#DCFCE7; --success-500:#16A34A; --success-700:#15803D;
+  --warning-100:#FEF3C7; --warning-500:#D97706; --warning-700:#B45309;
+  --error-100:#FEE2E2; --error-500:#DC2626; --error-700:#B91C1C;
+  /* Theme (single fixed dark theme) */
+  --bg:var(--neutral-950); --surface:var(--neutral-900); --surface-2:var(--neutral-800);
+  --text:var(--neutral-50); --text-muted:var(--neutral-300); --text-faint:var(--neutral-400);
+  --border:var(--neutral-700); --accent:var(--primary-500); --accent-text:var(--primary-300);
+  --accent-ink:#18181B;
+  --font-display:"Cormorant Infant",Georgia,"Times New Roman",serif;
+  --font-script:"Great Vibes",cursive;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius:14px; --radius-sm:8px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--accent-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--primary-300);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.12}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-text);font-weight:700}
+.script{font-family:var(--font-script);font-weight:400;color:var(--accent-text)}
+section{padding:72px 0}
+.section-head{max-width:640px;margin-bottom:40px}
+.section-head h2{font-size:clamp(1.9rem,5vw,2.7rem);margin:.35rem 0 .6rem}
+.section-head p{color:var(--text-muted)}
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.wordmark .mark{width:40px;height:40px;flex:0 0 40px}
+.wordmark .name{font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:.04em;line-height:1.05;text-transform:uppercase}
+.wordmark .name small{display:block;font-family:var(--font-body);font-size:.62rem;letter-spacing:.34em;color:var(--accent-text);font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:block;padding:10px 12px;color:var(--text-muted);text-decoration:none;font-size:.95rem;border-radius:var(--radius-sm);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:.95rem;transition:background .2s,transform .2s}
+.nav-cta:hover{background:var(--primary-400)}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 10px;cursor:pointer;font-size:1rem}
+/* ============ HERO (Lesson 6: one focal point, headline = the real offer) ============ */
+.hero{padding:64px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,8vw,4.2rem);margin:.4rem 0 1rem}
+.hero h1 em{font-family:var(--font-script);font-style:normal;font-weight:400;color:var(--accent-text);font-size:1.12em}
+.hero p.lede{color:var(--text-muted);font-size:1.12rem;max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s,transform .2s,border-color .2s}
+.btn svg{width:18px;height:18px}
+.btn-gold{background:var(--accent);color:var(--accent-ink)}
+.btn-gold:hover{background:var(--primary-400)}
+.btn-ghost{border-color:var(--border);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--accent)}
+.hero-note{margin-top:16px;font-size:.88rem;color:var(--text-faint)}
+/* Hero visual: one big framed "photograph" built from CSS + SVG */
+.hero-visual{position:relative}
+.frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);aspect-ratio:4/3.4;
+  background:linear-gradient(160deg,#3d2f16 0%,#574215 28%,#96751F 55%,#18181B 100%)}
+.frame svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.frame .caption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-family:var(--font-display);font-size:1.25rem}
+.frame .caption span{display:block;font-family:var(--font-body);font-size:.8rem;color:var(--primary-200);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.tape{position:absolute;top:14px;left:-38px;transform:rotate(-6deg);background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:6px 44px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.badge-float{position:absolute;right:-8px;bottom:26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);text-align:center}
+.badge-float strong{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--accent-text);line-height:1}
+.badge-float span{font-size:.78rem;color:var(--text-muted)}
+.scroll-cue{display:flex;justify-content:center;margin-top:44px}
+.scroll-cue a{color:var(--text-faint);text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue svg{width:20px;height:20px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* ============ PROOF STRIP ============ */
+.proof{padding:0 0 72px}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.proof-cell{background:var(--surface);padding:24px 20px;text-align:center}
+.proof-cell strong{display:block;font-family:var(--font-display);font-size:2rem;color:var(--accent-text);line-height:1.1}
+.proof-cell span{font-size:.88rem;color:var(--text-muted)}
+/* ============ PACKAGES ============ */
+.packages{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pkg-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.pkg{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;position:relative}
+.pkg.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.pkg .tag{position:absolute;top:-13px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.pkg-icon{width:52px;height:52px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.pkg-icon svg{width:26px;height:26px;stroke:var(--accent-text)}
+.pkg h3{font-size:1.55rem;margin-bottom:4px}
+.pkg .from{color:var(--text-faint);font-size:.88rem}
+.pkg .price{font-family:var(--font-display);font-size:2.1rem;font-weight:700;color:var(--accent-text);margin:8px 0 4px}
+.pkg .price small{font-family:var(--font-body);font-size:.85rem;color:var(--text-muted);font-weight:400}
+.pkg ul{list-style:none;margin:18px 0 24px;flex:1}
+.pkg li{display:flex;gap:10px;padding:7px 0;color:var(--text-muted);font-size:.96rem}
+.pkg li svg{width:18px;height:18px;flex:0 0 18px;stroke:var(--success-500);margin-top:3px}
+.pkg .btn{justify-content:center}
+.sample-note{margin-top:20px;font-size:.85rem;color:var(--text-faint)}
+/* ============ GALLERY ============ */
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);aspect-ratio:1/1.15;cursor:pointer}
+.shot svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .4s ease}
+.shot:hover svg,.shot:focus-visible svg{transform:scale(1.05)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:var(--font-display);font-size:1.15rem}
+.shot figcaption span{display:block;font-family:var(--font-body);font-size:.78rem;color:var(--primary-200);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+/* ============ PROCESS ============ */
+.process{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.steps{display:grid;grid-template-columns:1fr;gap:20px;counter-reset:step}
+.step{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px 24px}
+.step .num{font-family:var(--font-display);font-size:2.4rem;color:var(--accent-text);line-height:1}
+.step h3{margin:10px 0 6px;font-size:1.35rem}
+.step p{color:var(--text-muted);font-size:.96rem}
+/* ============ TESTIMONIALS ============ */
+.quotes{display:grid;grid-template-columns:1fr;gap:20px}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px}
+.quote .stars{color:var(--accent);letter-spacing:.15em;font-size:1rem;margin-bottom:12px}
+.quote blockquote{font-family:var(--font-display);font-size:1.3rem;line-height:1.4;margin-bottom:14px}
+.quote cite{font-style:normal;color:var(--text-muted);font-size:.9rem}
+.quote cite strong{color:var(--text)}
+/* ============ BOOKING ============ */
+.booking-grid{display:grid;grid-template-columns:1fr;gap:36px}
+.booking-info h2{font-size:clamp(1.9rem,5vw,2.5rem);margin:.35rem 0 .8rem}
+.booking-info p{color:var(--text-muted);margin-bottom:18px}
+.contact-list{list-style:none}
+.contact-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;color:var(--text-muted)}
+.contact-list svg{width:20px;height:20px;flex:0 0 20px;stroke:var(--accent-text);margin-top:3px}
+.contact-list strong{color:var(--text)}
+form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.field label .req{color:var(--error-500)}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font:inherit;padding:12px 14px}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-faint)}
+.field .hint{font-size:.82rem;color:var(--text-faint);margin-top:5px}
+.field .err{font-size:.85rem;color:var(--error-500);margin-top:5px;display:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error-500)}
+.field.invalid .err{display:block}
+.form-row{display:grid;grid-template-columns:1fr;gap:0 16px}
+.form-success{display:none;background:var(--success-100);color:var(--success-700);border-radius:var(--radius-sm);padding:16px;margin-top:16px;font-weight:600}
+.form-success.show{display:block}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--surface)}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:32px}
+.foot-grid h3{font-size:1.2rem;margin-bottom:10px}
+.foot-grid p,.foot-grid li{color:var(--text-muted);font-size:.93rem}
+.foot-grid ul{list-style:none}
+.foot-grid li{padding:4px 0}
+.foot-grid a{color:var(--text-muted);text-decoration:none}
+.foot-grid a:hover{color:var(--accent-text)}
+.foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--border);font-size:.83rem;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* ============ REVEAL (Motion-Driven style, disabled under reduced motion) ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+/* ============ RESPONSIVE ============ */
+@media (min-width:640px){
+  .proof-grid{grid-template-columns:repeat(4,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .form-row{grid-template-columns:1fr 1fr}
+}
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+  .pkg-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:repeat(3,1fr)}
+  .booking-grid{grid-template-columns:.9fr 1.1fr}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
+  section{padding:88px 0}
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav-links{position:absolute;top:64px;left:0;right:0;background:var(--surface);flex-direction:column;padding:12px 20px 16px;border-bottom:1px solid var(--border);display:none}
+  .nav-links.open{display:flex}
+  .nav-cta{display:none}
+}
+@media (min-width:1024px){
+  .steps{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="Pixel Perfect Studio — home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D4AF37" stroke-width="2.5"/><circle cx="24" cy="24" r="13" fill="none" stroke="#D4AF37" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#D4AF37"/><path d="M24 2v7M24 39v7M2 24h7M39 24h7M8.5 8.5l5 5M34.5 34.5l5 5M39.5 8.5l-5 5M13.5 34.5l-5 5" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="name">Pixel Perfect<small>STUDIO &middot; JANAKPUR</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776; Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#booking">Book a shoot</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#booking">Book a shoot
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Photography Studio &middot; Janakpur, Nepal</p>
+      <h1 id="hero-title">Your wedding,<br><em>beautifully</em> photographed.</h1>
+      <p class="lede">Wedding, portrait and event photography that feels like the day itself — warm, honest and timeless. One studio, one photographer, every frame finished by hand.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#booking">Check your date
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#gallery">See the portfolio</a>
+      </div>
+      <p class="hero-note">No advance needed to enquire &middot; Reply within 24 hours</p>
+    </div>
+    <div class="hero-visual">
+      <div class="frame">
+        <svg class="scene" viewBox="0 0 800 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5E79A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset="1" stop-color="#574215"/></linearGradient>
+            <radialGradient id="sun" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#FFF7D6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF7D6" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="680" fill="url(#sky)"/>
+          <circle cx="400" cy="290" r="180" fill="url(#sun)"/>
+          <circle cx="400" cy="290" r="72" fill="#FFF3C4"/>
+          <path d="M0 470 Q200 420 400 470 T800 470 V680 H0 Z" fill="#3F3F46" opacity=".55"/>
+          <path d="M0 520 Q220 470 430 520 T800 520 V680 H0 Z" fill="#27272A" opacity=".8"/>
+          <path d="M0 580 Q260 540 520 580 T800 580 V680 H0 Z" fill="#18181B"/>
+          <g fill="#FAF3C8"><circle cx="330" cy="560" r="26"/><circle cx="352" cy="548" r="20"/><path d="M330 586 L318 640 L342 640 Z"/></g>
+          <g fill="#EED963"><circle cx="452" cy="552" r="24"/><circle cx="472" cy="542" r="18"/><path d="M452 576 L440 640 L464 640 Z"/></g>
+          <g stroke="#FAF3C8" stroke-width="3" fill="none" opacity=".9"><path d="M330 560 C360 500 420 500 452 552"/></g>
+          <circle cx="330" cy="560" r="34" fill="none" stroke="#FAF3C8" stroke-width="2" opacity=".6"/>
+          <circle cx="452" cy="552" r="34" fill="none" stroke="#EED963" stroke-width="2" opacity=".6"/>
+          <g fill="#FFF7D6" opacity=".85"><circle cx="120" cy="140" r="3"/><circle cx="210" cy="90" r="2.5"/><circle cx="640" cy="120" r="3"/><circle cx="700" cy="200" r="2.5"/><circle cx="90" cy="260" r="2.5"/></g>
+        </svg>
+        <div class="tape">Wedding &middot; Janakpur</div>
+        <div class="caption">Golden hour, Janaki Mandir
+          <span>Wedding &middot; Shot on 85mm</span>
+        </div>
+      </div>
+      <div class="badge-float" aria-label="Average rating 4.9 out of 5">
+        <strong>4.9 / 5</strong><span>average client rating</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><a href="#packages">Scroll
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" aria-label="Studio in numbers">
+  <div class="wrap">
+    <div class="proof-grid reveal">
+      <div class="proof-cell"><strong>250+</strong><span>weddings photographed</span></div>
+      <div class="proof-cell"><strong>12 yrs</strong><span>behind the camera</span></div>
+      <div class="proof-cell"><strong>40k+</strong><span>photos delivered</span></div>
+      <div class="proof-cell"><strong>7 days</strong><span>average delivery time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages" aria-labelledby="pkg-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Packages &amp; pricing</p>
+      <h2 id="pkg-title">Simple packages, <span class="script">honest prices.</span></h2>
+      <p>Every package includes edited, high-resolution photos delivered in an online gallery. Travel within Janakpur is included.</p>
+    </div>
+    <div class="pkg-grid">
+      <article class="pkg reveal">
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/><circle cx="12" cy="11" r="2.4"/></svg></div>
+        <h3>Wedding</h3>
+        <p class="from">Full-day coverage, two photographers</p>
+        <p class="price">NPR 45,000 <small>from &middot; SAMPLE</small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>8 hours of coverage, ceremony to reception</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>400+ edited photos in an online gallery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Couple portrait session at golden hour</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Printed album (30 pages) included</li>
+        </ul>
+        <a class="btn btn-ghost" href="#booking" data-package="Wedding">Enquire about Wedding</a>
+      </article>
+      <article class="pkg featured reveal">
+        <span class="tag">Most booked</span>
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></div>
+        <h3>Portrait</h3>
+        <p class="from">Individuals, couples &amp; families</p>
+        <p class="price">NPR 8,000 <small>from &middot; SAMPLE</small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>2-hour session at the studio or on location</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>60+ edited photos in an online gallery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Two outfit changes, guided posing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 fine-art prints (8&times;10) included</li>
+        </ul>
+        <a class="btn btn-gold" href="#booking" data-package="Portrait">Enquire about Portrait</a>
+      </article>
+      <article class="pkg reveal">
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Event</h3>
+        <p class="from">Birthdays, engagements &amp; corporate</p>
+        <p class="price">NPR 25,000 <small>from &middot; SAMPLE</small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 hours of candid + group coverage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>250+ edited photos in an online gallery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Same-day teaser set (20 photos)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Highlight reel of the day&rsquo;s best moments</li>
+        </ul>
+        <a class="btn btn-ghost" href="#booking" data-package="Event">Enquire about Event</a>
+      </article>
+    </div>
+    <p class="sample-note reveal">All prices shown are SAMPLE prices for this demo website and are not real quotes. Final pricing depends on the date, location and hours needed — ask us for a confirmed quote.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Portfolio</p>
+      <h2 id="gallery-title">Recent work, <span class="script">in frames.</span></h2>
+      <p>A few favourite frames from weddings, portraits and events across Janakpur. (Illustrated placeholders — the real gallery is filled with client photos.)</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#574215"/><circle cx="200" cy="170" r="110" fill="#D4AF37" opacity=".55"/><circle cx="200" cy="170" r="70" fill="#F5E79A" opacity=".7"/><path d="M0 460 V330 Q100 280 200 330 T400 330 V460 Z" fill="#18181B"/><g fill="#FAF3C8"><circle cx="170" cy="300" r="18"/><circle cx="228" cy="296" r="16"/></g><path d="M170 300 C190 260 210 260 228 296" stroke="#FAF3C8" stroke-width="3" fill="none"/></svg>
+        <figcaption>Wedding &middot; Janaki Mandir<span>Golden hour ceremony</span></figcaption>
+      </figure>
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#27272A"/><circle cx="200" cy="180" r="95" fill="#3F3F46"/><circle cx="200" cy="160" r="42" fill="#EED963"/><path d="M110 460 Q120 300 200 300 Q280 300 290 460 Z" fill="#D4AF37"/><path d="M200 300 L200 460" stroke="#96751F" stroke-width="4"/></svg>
+        <figcaption>Portrait &middot; Studio<span>Classic light, one subject</span></figcaption>
+      </figure>
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#96751F"/><rect y="300" width="400" height="160" fill="#18181B"/><g fill="#F5E79A"><circle cx="90" cy="330" r="16"/><circle cx="150" cy="310" r="20"/><circle cx="215" cy="335" r="15"/><circle cx="290" cy="315" r="19"/><circle cx="345" cy="340" r="14"/></g><path d="M0 300 Q200 260 400 300" stroke="#FAF3C8" stroke-width="3" fill="none" opacity=".7"/><circle cx="200" cy="140" r="60" fill="#FAF3C8" opacity=".9"/></svg>
+        <figcaption>Event &middot; Reception<span>An evening full of dancing</span></figcaption>
+      </figure>
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#3F3F46"/><circle cx="200" cy="200" r="120" fill="#D4AF37" opacity=".4"/><path d="M60 460 Q200 240 340 460 Z" fill="#18181B"/><circle cx="160" cy="330" r="20" fill="#FAF3C8"/><circle cx="240" cy="330" r="20" fill="#EED963"/></svg>
+        <figcaption>Wedding &middot; Baraat<span>The groom arrives in style</span></figcaption>
+      </figure>
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#75591A"/><circle cx="200" cy="190" r="100" fill="#FAF3C8" opacity=".25"/><path d="M0 460 V360 Q120 300 200 360 T400 360 V460 Z" fill="#0C0C0C"/><circle cx="200" cy="330" r="34" fill="#F5E79A"/><path d="M200 364 L200 460" stroke="#F5E79A" stroke-width="6"/></svg>
+        <figcaption>Portrait &middot; Family<span>Three generations, one frame</span></figcaption>
+      </figure>
+      <figure class="shot reveal" tabindex="0">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="460" fill="#18181B"/><g fill="#D4AF37" opacity=".85"><circle cx="100" cy="120" r="4"/><circle cx="180" cy="80" r="3"/><circle cx="280" cy="110" r="4"/><circle cx="330" cy="180" r="3"/><circle cx="70" cy="220" r="3"/></g><rect x="110" y="220" width="180" height="130" rx="8" fill="#27272A" stroke="#D4AF37" stroke-width="2"/><circle cx="200" cy="285" r="34" fill="none" stroke="#EED963" stroke-width="3"/><circle cx="200" cy="285" r="10" fill="#EED963"/><path d="M110 350 L290 350" stroke="#D4AF37" stroke-width="2"/></svg>
+        <figcaption>Event &middot; Corporate<span>Product launch, Janakpur</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 id="process-title">From first hello to <span class="script">your gallery.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Enquire</h3><p>Tell us your date, venue and package. We reply within 24 hours and hold your date for 3 days — free.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Meet &amp; plan</h3><p>A short call or a cup of tea at the studio. We plan the shots, the light and the timeline together.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>The shoot</h3><p>Relaxed, guided and unobtrusive. You enjoy the day; we catch the moments you never saw.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Delivery</h3><p>Edited photos in your private online gallery within 7 days, with prints and an album to follow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section aria-labelledby="quotes-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Kind words</p>
+      <h2 id="quotes-title">What clients <span class="script">say about us.</span></h2>
+    </div>
+    <div class="quotes">
+      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They caught moments we didn&rsquo;t even know happened. My mother cried when she saw the album.&rdquo;</blockquote><cite><strong>Anita &amp; Ramesh</strong> &middot; Wedding, Janakpur</cite></article>
+      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Our daughter was shy in front of every camera — except theirs. The portraits are on every wall at home now.&rdquo;</blockquote><cite><strong>Sarita K.</strong> &middot; Family portrait</cite></article>
+      <article class="quote reveal"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Teaser photos the same evening, full gallery in a week. Our whole team looked like a magazine shoot.&rdquo;</blockquote><cite><strong>Bikash M.</strong> &middot; Corporate event</cite></article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking" aria-labelledby="booking-title" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="wrap booking-grid">
+    <div class="booking-info reveal">
+      <p class="eyebrow">Book a shoot</p>
+      <h2 id="booking-title">Check your date.<br><span class="script">It takes a minute.</span></h2>
+      <p>Fill in the form and we will call you back within 24 hours to confirm availability and a final quote. No payment is needed to enquire.</p>
+      <ul class="contact-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg><span><strong>Phone (sample):</strong> 98XXXXXXXX<br>Call or WhatsApp, 9 AM &ndash; 7 PM</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Studio:</strong> Ramanand Chowk, Janakpurdham, Dhanusha, Nepal</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Hours:</strong> Sun &ndash; Fri, 9:00 AM &ndash; 7:00 PM<br>Saturday by appointment</span></li>
+      </ul>
+    </div>
+    <form id="enquiryForm" class="reveal" novalidate>
+      <div class="form-row">
+        <div class="field" id="f-name">
+          <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" placeholder="e.g. Anita Sah" autocomplete="name" required>
+          <p class="err">Please tell us your name.</p>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="98XXXXXXXX" autocomplete="tel" required>
+          <p class="err">Please enter a valid phone number.</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="package">Package <span class="req" aria-hidden="true">*</span></label>
+          <select id="package" name="package" required>
+            <option value="Wedding">Wedding — from NPR 45,000 (SAMPLE)</option>
+            <option value="Portrait" selected>Portrait — from NPR 8,000 (SAMPLE)</option>
+            <option value="Event">Event — from NPR 25,000 (SAMPLE)</option>
+            <option value="Other">Something else</option>
+          </select>
+        </div>
+        <div class="field" id="f-date">
+          <label for="date">Preferred date</label>
+          <input type="date" id="date" name="date">
+          <p class="err">Please pick a future date.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Tell us about your day</label>
+        <textarea id="message" name="message" rows="4" placeholder="Venue, number of guests, anything special you want captured&hellip;"></textarea>
+        <p class="hint">Demo form — nothing is sent anywhere. In the live site this reaches the studio directly.</p>
+      </div>
+      <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Send enquiry
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+      </button>
+      <div class="form-success" id="formSuccess" role="status">Thank you! Your enquiry has been noted. We will call you back within 24 hours. (Demo — no message was sent.)</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="#top" aria-label="Pixel Perfect Studio — back to top">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" style="width:36px;height:36px"><circle cx="24" cy="24" r="22" fill="none" stroke="#D4AF37" stroke-width="2.5"/><circle cx="24" cy="24" r="13" fill="none" stroke="#D4AF37" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#D4AF37"/><path d="M24 2v7M24 39v7M2 24h7M39 24h7M8.5 8.5l5 5M34.5 34.5l5 5M39.5 8.5l-5 5M13.5 34.5l-5 5" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="name">Pixel Perfect<small>STUDIO &middot; JANAKPUR</small></span>
+        </a>
+        <p style="margin-top:14px">Wedding, portrait and event photography in Janakpur, Nepal. Every frame finished by hand.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#packages">Packages &amp; pricing</a></li>
+          <li><a href="#gallery">Portfolio</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#booking">Book a shoot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit the studio</h3>
+        <ul>
+          <li>Ramanand Chowk, Janakpurdham</li>
+          <li>Phone (sample): 98XXXXXXXX</li>
+          <li>Sun &ndash; Fri, 9 AM &ndash; 7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Pixel Perfect Studio — demo website.</span>
+      <span>Demo by Taigra Nexus Labs. Prices are SAMPLE prices, not real quotes.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Mobile nav */
+  var toggle=document.getElementById("navToggle"), links=document.getElementById("navLinks");
+  if(toggle&&links){
+    toggle.addEventListener("click",function(){
+      var open=links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded",open?"true":"false");
+      toggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+    });
+    links.addEventListener("click",function(e){
+      if(e.target.tagName==="A"){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");}
+    });
+  }
+  /* Package pre-select from package buttons */
+  var pkg=document.getElementById("package");
+  document.querySelectorAll("[data-package]").forEach(function(a){
+    a.addEventListener("click",function(){ if(pkg){pkg.value=a.getAttribute("data-package");} });
+  });
+  /* Scroll reveal (skipped under reduced motion by CSS) */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items=document.querySelectorAll(".reveal");
+  if(!reduce && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);} });
+    },{threshold:.12});
+    items.forEach(function(el){io.observe(el);});
+  }else{
+    items.forEach(function(el){el.classList.add("in");});
+  }
+  /* Enquiry form validation (demo: no network send) */
+  var form=document.getElementById("enquiryForm");
+  function setInvalid(id,bad){var f=document.getElementById(id);if(f){f.classList.toggle("invalid",bad);}return !bad;}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("name").value.trim();
+    var phone=document.getElementById("phone").value.trim();
+    var dateVal=document.getElementById("date").value;
+    var ok=true;
+    ok=setInvalid("f-name",name.length<2)&&ok;
+    ok=setInvalid("f-phone",!/^[+]?[\d\s\-()]{8,15}$/.test(phone))&&ok;
+    var dateBad=false;
+    if(dateVal){var d=new Date(dateVal+"T00:00:00");var t=new Date();t.setHours(0,0,0,0);dateBad=d<t;}
+    ok=setInvalid("f-date",dateBad)&&ok;
+    if(!ok){var first=form.querySelector(".field.invalid input, .field.invalid select");if(first){first.focus();}return;}
+    document.getElementById("formSuccess").classList.add("show");
+    form.querySelector("button[type=submit]").disabled=true;
+  });
+})();
+</script>
+</body>
+</html>
