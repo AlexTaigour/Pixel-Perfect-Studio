@@ -59,15 +59,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:.95rem;transition:background .2s,transform .2s;white-space:nowrap}
 .nav-cta:hover{background:var(--primary-400)}
 .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 10px;cursor:pointer;font-size:1rem}
-/* ============ BUTTONS (shimmer CTA — Magic UI shimmer-button, vanilla) ============ */
+/* ============ BUTTONS (solid gold CTAs — calm revision, shimmer removed) ============ */
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap}
 .btn svg{width:18px;height:18px}
-.btn-gold{background:var(--accent);color:var(--accent-ink);position:relative;overflow:hidden;isolation:isolate}
-.btn-gold::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite;pointer-events:none}
+.btn-gold{background:var(--accent);color:var(--accent-ink)}
 .btn-gold:hover{background:var(--primary-400)}
 .btn-ghost{border-color:var(--border);color:var(--text);background:transparent}
 .btn-ghost:hover{border-color:var(--accent)}
-@keyframes shimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
 /* ============ SCROLL HERO (YRT style: one real photo, sticky, transforms on scroll) ============ */
 .hero-scroll{height:230vh;padding:0;position:relative}
 .hero-sticky{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
@@ -86,14 +84,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .scroll-cue{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:var(--neutral-200);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
 .scroll-cue svg{width:20px;height:20px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-/* ============ MARQUEE ============ */
-.marquee-strip{padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);overflow:hidden}
-.marquee{overflow:hidden;white-space:nowrap}
-.marquee-track{display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform}
-.marquee-track span{display:inline-flex;align-items:center;gap:14px;padding:14px 0;font-family:var(--font-display);font-size:1.15rem;letter-spacing:.06em;color:var(--accent-text)}
-.marquee-track span::after{content:"\2726";color:var(--primary-600);font-size:.8rem;margin:0 14px}
+/* ============ MARQUEE (testimonial marquee only — gold services marquee removed, calm revision) ============ */
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marquee:hover .marquee-track{animation-play-state:paused}
 /* ============ STATS (number ticker) ============ */
 .stats{padding:64px 0 8px}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
@@ -116,33 +108,24 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .arc-dot{width:9px;height:9px;border-radius:50%;border:0;background:var(--neutral-600);cursor:pointer;padding:0}
 .arc-dot.active{background:var(--accent)}
 .arc-count{font-size:.85rem;color:var(--text-faint);min-width:52px;text-align:center}
-/* ============ FAN DECK (21st.dev id 43807, vanilla) ============ */
-.fan-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.fan-hint{text-align:center;color:var(--text-faint);font-size:.9rem;margin-bottom:8px}
-.fan-deck{position:relative;height:720px;max-width:860px;margin:0 auto;touch-action:pan-y}
-.fan-card{position:absolute;left:50%;top:30px;width:min(340px,86vw);margin-left:calc(min(340px,86vw)/-2);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .5s cubic-bezier(.22,.9,.28,1),box-shadow .5s;will-change:transform}
-.fan-card img{width:100%;aspect-ratio:16/9.5;object-fit:cover;pointer-events:none}
-.fan-body{padding:22px 22px 24px}
-.fan-body h3{font-size:1.6rem}
-.fan-body .from{color:var(--text-faint);font-size:.88rem}
-.fan-body .price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent-text);margin:8px 0 4px}
-.fan-body .price small{font-family:var(--font-body);font-size:.82rem;color:var(--text-muted);font-weight:400}
-.fan-body .line{color:var(--text-muted);font-size:.95rem}
-.fan-body ul{list-style:none;margin:14px 0 18px}
-.fan-body li{display:flex;gap:10px;padding:5px 0;color:var(--text-muted);font-size:.93rem}
-.fan-body li svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--success-500);margin-top:3px}
-.fan-body .btn{width:100%;justify-content:center}
-.fan-tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.fan-card.picked{box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px var(--accent)}
-.fan-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+/* ============ PACKAGES (clean elegant grid — calm revision; Fan Deck, border beam and magic-card spotlight removed) ============ */
+.pkg-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pkg-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.pkg-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pkg-card img{width:100%;aspect-ratio:16/9.5;object-fit:cover}
+.pkg-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.pkg-body h3{font-size:1.6rem}
+.pkg-body .from{color:var(--text-faint);font-size:.88rem}
+.pkg-body .price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--accent-text);margin:8px 0 4px}
+.pkg-body .price small{font-family:var(--font-body);font-size:.82rem;color:var(--text-muted);font-weight:400}
+.pkg-body .line{color:var(--text-muted);font-size:.95rem}
+.pkg-body ul{list-style:none;margin:14px 0 18px}
+.pkg-body li{display:flex;gap:10px;padding:5px 0;color:var(--text-muted);font-size:.93rem}
+.pkg-body li svg{width:17px;height:17px;flex:0 0 17px;stroke:var(--success-500);margin-top:3px}
+.pkg-body .btn{width:100%;justify-content:center;margin-top:auto}
+.pkg-card.featured{border-color:var(--accent);background:var(--surface-2)}
+.pkg-tag{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
 .sample-note{margin-top:22px;font-size:.85rem;color:var(--text-faint);text-align:center}
-/* Border beam on the featured (Portrait) fan card — rotating gold beam */
-@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-.fan-card.beam{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,conic-gradient(from var(--beam-angle),var(--primary-500),var(--neutral-700) 22%,var(--primary-300) 50%,var(--neutral-700) 72%,var(--primary-500)) border-box;animation:beam-spin 4s linear infinite}
-@keyframes beam-spin{to{--beam-angle:360deg}}
-/* Magic card pointer spotlight (position comes from the card/cell itself — do NOT set position here, it would override .fan-card's absolute positioning) */
-.magic::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.14),transparent 65%);z-index:1}
-.magic:hover::before,.magic:focus-within::before{opacity:1}
 /* ============ BENTO GRID ============ */
 .bento{display:grid;grid-template-columns:1fr;gap:16px}
 .bento-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative}
@@ -219,8 +202,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none;filter:blur(0)}
-  .marquee-track,.t-track{animation:none}
-  .btn-gold::after{display:none}
+  .t-track{animation:none}
 }
 @media (min-width:640px){
   .stats-grid{grid-template-columns:repeat(4,1fr)}
@@ -230,6 +212,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
 }
 @media (min-width:768px){
   .steps{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid{grid-template-columns:repeat(3,1fr)}
   .booking-grid{grid-template-columns:.9fr 1.1fr}
   .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
   section{padding:88px 0}
@@ -297,13 +280,6 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee"><div class="marquee-track" id="marqueeTrack">
-    <span>Weddings</span><span>Portraits</span><span>Engagements</span><span>Family</span><span>Events</span><span>Golden hour</span><span>Fine-art albums</span><span>Janakpur</span>
-  </div></div>
-</div>
-
 <!-- STATS (number ticker) -->
 <section class="stats" aria-label="Studio in numbers">
   <div class="wrap">
@@ -343,19 +319,18 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
   </div>
 </section>
 
-<!-- FAN DECK PACKAGES (21st.dev Fan Deck id 43807, recreated in vanilla JS) -->
-<section class="fan-section" id="packages" aria-labelledby="pkg-title">
+<!-- PACKAGES (clean elegant grid — calm revision; Fan Deck removed) -->
+<section class="pkg-section" id="packages" aria-labelledby="pkg-title">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Packages &amp; pricing</p>
       <h2 id="pkg-title">Simple packages, <span class="script">honest prices.</span></h2>
-      <p>Every package includes edited, high-resolution photos delivered in an online gallery. Travel within Janakpur is included. Hover over the deck to fan the cards — pick one to bring it to the front.</p>
+      <p>Every package includes edited, high-resolution photos delivered in an online gallery. Travel within Janakpur is included.</p>
     </div>
-    <p class="fan-hint" id="fanHint">Hover or tap the deck to fan the cards &middot; tap a card to pick it</p>
-    <div class="fan-deck reveal" id="fanDeck" role="region" aria-roledescription="card deck" aria-label="Photography packages — use arrow keys to pick a package">
-      <article class="fan-card magic" tabindex="0" data-i="0" data-base="45000" data-name="Wedding">
+    <div class="pkg-grid reveal">
+      <article class="pkg-card">
         <img src="img/pkg-wedding.jpg" alt="Henna-decorated bride's hand holding the groom's hand" loading="lazy">
-        <div class="fan-body">
+        <div class="pkg-body">
           <h3>Wedding</h3>
           <p class="from">Full-day coverage, two photographers</p>
           <p class="price">NPR 45,000 <small>from &middot; SAMPLE</small></p>
@@ -369,10 +344,10 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
           <a class="btn btn-ghost" href="#booking" data-package="Wedding">Enquire about Wedding</a>
         </div>
       </article>
-      <article class="fan-card beam magic" tabindex="0" data-i="1" data-base="8000" data-name="Portrait">
-        <span class="fan-tag">Most booked</span>
+      <article class="pkg-card featured">
         <img src="img/pkg-portrait.jpg" alt="Young couple laughing together in golden evening light" loading="lazy">
-        <div class="fan-body">
+        <div class="pkg-body">
+          <span class="pkg-tag">Most booked</span>
           <h3>Portrait</h3>
           <p class="from">Individuals, couples &amp; families</p>
           <p class="price">NPR 8,000 <small>from &middot; SAMPLE</small></p>
@@ -386,9 +361,9 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
           <a class="btn btn-gold" href="#booking" data-package="Portrait">Enquire about Portrait</a>
         </div>
       </article>
-      <article class="fan-card magic" tabindex="0" data-i="2" data-base="25000" data-name="Event">
+      <article class="pkg-card">
         <img src="img/pkg-event.jpg" alt="A child blowing out birthday candles surrounded by smiling family" loading="lazy">
-        <div class="fan-body">
+        <div class="pkg-body">
           <h3>Event</h3>
           <p class="from">Birthdays, engagements &amp; corporate</p>
           <p class="price">NPR 25,000 <small>from &middot; SAMPLE</small></p>
@@ -403,11 +378,6 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
         </div>
       </article>
     </div>
-    <div class="fan-nav">
-      <button class="arc-btn" id="fanPrev" aria-label="Previous package">&#8249;</button>
-      <span class="arc-count" id="fanCount" aria-live="polite">Portrait &middot; most booked</span>
-      <button class="arc-btn" id="fanNext" aria-label="Next package">&#8250;</button>
-    </div>
     <p class="sample-note reveal">All prices shown are SAMPLE prices for this demo website and are not real quotes. Final pricing depends on the date, location and hours needed — ask us for a confirmed quote.</p>
   </div>
 </section>
@@ -420,11 +390,11 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
       <h2 id="studio-title">Why couples <span class="script">choose us.</span></h2>
     </div>
     <div class="bento">
-      <div class="bento-cell bento-photo bento-wide magic reveal"><img src="img/arc-studio.jpg" alt="Photographer at work in the Pixel Perfect studio with softbox lights" loading="lazy"><div class="cap">A real studio, not a spare room<span>Softboxes, backdrops &amp; guided posing</span></div></div>
-      <div class="bento-cell bento-text magic reveal"><p class="big">7 days</p><h3>Fast delivery</h3><p>Your edited gallery is ready within a week — teasers the same evening for events.</p></div>
-      <div class="bento-cell bento-photo magic reveal"><img src="img/bento-gear.jpg" alt="Professional camera body, lenses and memory cards laid out on dark slate" loading="lazy"><div class="cap">Pro gear, backup everything<span>Two bodies, two card slots</span></div></div>
-      <div class="bento-cell bento-photo magic reveal"><img src="img/bento-album.jpg" alt="Open fine-art wedding album with linen pages on a dark wooden table" loading="lazy"><div class="cap">Albums that last<span>Fine-art linen, printed to keep</span></div></div>
-      <div class="bento-cell bento-text magic reveal"><p class="big">4.9 / 5</p><h3>Average rating</h3><p>From the couples and families we have photographed across Janakpur.</p></div>
+      <div class="bento-cell bento-photo bento-wide reveal"><img src="img/arc-studio.jpg" alt="Photographer at work in the Pixel Perfect studio with softbox lights" loading="lazy"><div class="cap">A real studio, not a spare room<span>Softboxes, backdrops &amp; guided posing</span></div></div>
+      <div class="bento-cell bento-text reveal"><p class="big">7 days</p><h3>Fast delivery</h3><p>Your edited gallery is ready within a week — teasers the same evening for events.</p></div>
+      <div class="bento-cell bento-photo reveal"><img src="img/bento-gear.jpg" alt="Professional camera body, lenses and memory cards laid out on dark slate" loading="lazy"><div class="cap">Pro gear, backup everything<span>Two bodies, two card slots</span></div></div>
+      <div class="bento-cell bento-photo reveal"><img src="img/bento-album.jpg" alt="Open fine-art wedding album with linen pages on a dark wooden table" loading="lazy"><div class="cap">Albums that last<span>Fine-art linen, printed to keep</span></div></div>
+      <div class="bento-cell bento-text reveal"><p class="big">4.9 / 5</p><h3>Average rating</h3><p>From the couples and families we have photographed across Janakpur.</p></div>
     </div>
   </div>
 </section>
@@ -604,9 +574,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
   }
   if(!reduce){window.addEventListener("scroll",heroTick,{passive:true});heroTick();}
 
-  /* ---------- Marquee: duplicate track for a seamless loop ---------- */
-  var mt=document.getElementById("marqueeTrack");
-  if(mt){mt.innerHTML+=mt.innerHTML;}
+  /* ---------- Marquee: duplicate testimonial track for a seamless loop ---------- */
   var tt=document.getElementById("tTrack");
   if(tt){tt.innerHTML+=tt.innerHTML;}
 
@@ -717,73 +685,6 @@ footer{border-top:1px solid var(--border);padding:48px 0 32px;background:var(--s
     stage.addEventListener("pointercancel",endDrag);
     layout();
   }
-
-  /* ---------- Fan Deck (21st.dev id 43807, vanilla) ---------- */
-  var deck=document.getElementById("fanDeck");
-  if(deck){
-    var fcards=Array.prototype.slice.call(deck.querySelectorAll(".fan-card"));
-    var fanCount=document.getElementById("fanCount");
-    var picked=1, fanned=false;
-    var coarse=window.matchMedia("(pointer: coarse)").matches;
-    function fanLayout(){
-      fcards.forEach(function(c,i){
-        var rel=i-picked;
-        var baseRot=(i-1)*-16, baseX=(i-1)*46, baseY=Math.abs(i-1)*26;
-        if(!fanned){
-          c.style.transform="translateX("+(i-1)*7+"px) translateY("+(i-1)*5+"px) rotate("+(i-1)*2.5+"deg)";
-          c.style.zIndex=String(10+i);
-        }else if(i===picked){
-          c.style.transform="translateX("+baseX+"px) translateY(-26px) rotate(0deg) scale(1.06)";
-          c.style.zIndex="30";
-        }else{
-          c.style.transform="translateX("+baseX+"px) translateY("+baseY+"px) rotate("+baseRot+"deg)";
-          c.style.zIndex=String(20-Math.abs(rel));
-        }
-        c.classList.toggle("picked",i===picked);
-        c.setAttribute("aria-pressed",i===picked?"true":"false");
-      });
-      var name=fcards[picked].getAttribute("data-name");
-      fanCount.textContent=name+(picked===1?" · most booked":"");
-    }
-    function setPicked(i){
-      picked=(i+fcards.length)%fcards.length;fanned=true;fanLayout();
-    }
-    deck.addEventListener("mouseenter",function(){fanned=true;fanLayout();});
-    deck.addEventListener("mouseleave",function(){fanned=false;fanLayout();});
-    deck.addEventListener("focusin",function(){fanned=true;fanLayout();});
-    deck.addEventListener("focusout",function(e){if(!deck.contains(e.relatedTarget)){fanned=false;fanLayout();}});
-    fcards.forEach(function(c,i){
-      c.addEventListener("click",function(e){
-        if(e.target.closest("a")){return;}
-        if(!fanned){fanned=true;fanLayout();return;}
-        setPicked(i);
-      });
-      c.addEventListener("keydown",function(e){
-        if(e.key==="ArrowLeft"){e.preventDefault();setPicked(picked-1);}
-        if(e.key==="ArrowRight"){e.preventDefault();setPicked(picked+1);}
-        if(e.key==="Enter"&&e.target===c){e.preventDefault();setPicked(i);}
-      });
-    });
-    document.getElementById("fanPrev").addEventListener("click",function(){setPicked(picked-1);});
-    document.getElementById("fanNext").addEventListener("click",function(){setPicked(picked+1);});
-    var fStartX=0;
-    deck.addEventListener("pointerdown",function(e){fStartX=e.clientX;});
-    deck.addEventListener("pointerup",function(e){
-      var dx=e.clientX-fStartX;
-      if(Math.abs(dx)>50){setPicked(picked+(dx<0?1:-1));}
-    });
-    if(coarse){fanned=true;}
-    fanLayout();
-  }
-
-  /* ---------- Magic-card pointer spotlight ---------- */
-  document.querySelectorAll(".magic").forEach(function(el){
-    el.addEventListener("pointermove",function(e){
-      var r=el.getBoundingClientRect();
-      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
-      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
-    });
-  });
 
   /* ---------- Live price estimate + enquiry form ---------- */
   var BASE={Wedding:45000,Portrait:8000,Event:25000,Other:0};
