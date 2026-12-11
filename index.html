@@ -103,7 +103,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-f
 .client-mark .mark-ring{width:128px;height:128px;border-radius:50%;border:2px solid var(--accent);background:var(--surface-2);display:flex;align-items:center;justify-content:center}
 .client-mark .mark-ring svg{width:76px;height:76px}
 .clients-card .sample-note{margin-top:var(--sp-2)}
-.scroll-cue{position:absolute;z-index:2;left:50%;bottom:var(--sp-3);transform:translateX(-50%);color:var(--neutral-200);font-size:var(--fs-sm);letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:var(--sp-1)}
+.scroll-cue{position:fixed;z-index:2;left:50%;bottom:var(--sp-3);transform:translateX(-50%);color:var(--neutral-200);font-size:var(--fs-sm);letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:var(--sp-1)}
 .scroll-cue svg{width:20px;height:20px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--sp-1))}}
 /* ============ KIND WORDS — static photo-led quotes (testimonial marquee dropped entirely, 11 Dec 2026) ============ */
@@ -223,6 +223,7 @@ footer{border-top:1px solid var(--border);padding:var(--sp-5) 0 var(--sp-4);back
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none;filter:blur(0)}
+  .scroll-cue{display:none}
 }
 @media (min-width:640px){
   .form-row{grid-template-columns:1.618fr 1fr}
